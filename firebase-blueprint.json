@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "MayaConversation": {
+      "title": "MayaConversation",
+      "description": "Stores user conversations and practice sessions with Maya AI Tutor",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the authenticated user"
+        },
+        "language": {
+          "type": "string",
+          "description": "Selected conversation language (en, hi, kn, te, ta)"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Selected learning mode (teach, mentor, practice)"
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Optional course ID context"
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Optional lesson ID context"
+        },
+        "messages": {
+          "type": "array",
+          "description": "List of conversation messages"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated timestamp"
+        }
+      },
+      "required": ["userId", "language", "mode", "messages", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/mayaConversations/{conversationId}": {
+      "schema": "MayaConversation",
+      "description": "User specific Maya AI Tutor conversations"
+    }
+  }
+}
